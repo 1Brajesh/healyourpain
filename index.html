@@ -120,135 +120,312 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
   font-size: 24px;
 }
 
-
 /* For the secret-dot links (periods) */
 .secret-dot a {
-    color: inherit !important; /* Inherit the surrounding text color */
-    text-decoration: none !important; /* Remove underline */
-    background: none !important; /* Remove any background styling */
-    padding: 0 !important; /* Remove padding to prevent the 'button' effect */
-    border: none !important; /* Remove borders */
-    cursor: text !important; /* Make it look like normal text cursor */
+    color: inherit !important;
+    text-decoration: none !important;
+    background: none !important;
+    padding: 0 !important;
+    border: none !important;
+    cursor: text !important;
 }
 
+/* ============================================
+   IMPROVED STYLING - January 2025
+   ============================================ */
 
+/* Google Font Import - Cinzel for elegant headings */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
 
 /* Style the main menu bar (on the left in SugarCube) */
 #ui-bar {
-    background-image: url('parchment1.jpeg'); /* Replace with your image path */
-    background-size: cover; /* Ensure the image covers the entire menu */
-    background-position: center; /* Center the image */
-    color: black; /* Ensure text is black for readability */
-    border: 1px solid #b0976d; /* Optional: a border to match your theme */
+    background-image: url('parchment1.jpeg');
+    background-size: cover;
+    background-position: center;
+    color: black;
+    border: 1px solid #b0976d;
 }
 
 #menu a {
-    color: black !important; /* Force black text for all menu links */
-    background-color: rgba(255, 255, 255, 0.8); /* Light background for buttons */
-    text-decoration: none; /* No underline */
-    border: 1px solid #7e5e31; /* Optional: border for better button definition */
-    padding: 10px 15px; /* Add padding to buttons */
-    border-radius: 5px; /* Rounded corners */
-    display: block; /* Make buttons full width */
-    text-align: center; /* Center the text */
+    color: black !important;
+    background-color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    border: 1px solid #7e5e31;
+    padding: 10px 15px;
+    border-radius: 5px;
+    display: block;
+    text-align: center;
+    transition: all 0.3s ease;
 }
 
-/* Hover and active state for menu links */
 #menu a:hover, #menu a:active {
-    color: black !important; /* Keep black text on hover and active */
-    background-color: rgba(255, 255, 255, 0.9); /* Slightly darker background on hover */
-    text-decoration: none; /* No underline */
+    color: black !important;
+    background-color: rgba(255, 255, 255, 0.95);
+    text-decoration: none;
+    transform: translateX(3px);
 }
 
-/* Disabled buttons */
 #menu a[aria-disabled="true"] {
-    color: #b0b0b0 !important; /* Light gray text for disabled state */
-    background-color: #f0f0f0; /* Light gray background for disabled */
-    border: 1px solid #d0d0d0; /* Lighter border */
-    cursor: not-allowed; /* Not-allowed cursor for disabled buttons */
-    opacity: 0.7; /* Slight fade effect for disabled buttons */
+    color: #b0b0b0 !important;
+    background-color: #f0f0f0;
+    border: 1px solid #d0d0d0;
+    cursor: not-allowed;
+    opacity: 0.7;
 }
 
-
-/* Universal Styling (Applies to Both Desktop and Mobile) */
+/* Universal Styling */
 body {
-    background-color: #f7e7ce; /* Fallback background color */
-    background-image: url('parchment2.jpeg'); /* Parchment background image */
-    background-size: cover; /* Ensure the background covers the entire screen */
+    background-color: #f7e7ce;
+    background-image: url('parchment2.jpeg');
+    background-size: cover;
     background-position: center;
-    background-attachment: fixed; /* Keeps the background stationary when scrolling */
-    color: black; /* Black text color */
-    font-family: 'Georgia', serif; /* Ancient-style serif font */
-    line-height: 1.6;
-    margin: 0; /* Remove default margins to avoid overflow on small screens */
+    background-attachment: fixed;
+    color: #2c1810;
+    font-family: 'Georgia', serif;
+    line-height: 1.8;
+    margin: 0;
     padding: 0;
 }
 
 tw-story {
-    background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent background for readability */
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); /* Shadow for depth */
-    max-width: 90%; /* Makes sure the content isn't too wide on smaller screens */
-    margin: 10px auto; /* Centers the content with some spacing */
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    max-width: 90%;
+    margin: 20px auto;
+    border: 1px solid rgba(126, 94, 49, 0.3);
 }
 
 tw-passage {
-    max-width: 800px; /* Ideal for larger screens */
-    margin: 0 auto; /* Centers the text */
-    padding: 10px; /* Adds spacing inside the passage */
-    font-size: 24px; /* Default font size for readability */
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 15px;
+    font-size: 22px;
+    animation: fadeIn 0.6s ease-out;
 }
 
+/* Fade-in animation for passages */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(15px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Elegant headings with Cinzel font */
+h1 {
+    font-family: 'Cinzel', 'Georgia', serif;
+    color: #3d2914;
+    font-size: 2em;
+    font-weight: 600;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    border-bottom: 3px solid #c4a265;
+    padding-bottom: 12px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    font-family: 'Cinzel', 'Georgia', serif;
+    color: #4a3520;
+    font-size: 1.5em;
+    border-bottom: 2px solid #d4b896;
+    padding-bottom: 8px;
+}
+
+/* Improved paragraph styling */
+p {
+    margin-bottom: 1.3em;
+    text-align: left;
+}
+
+/* Animated link buttons */
 a {
-    color: #7e5e31; /* Dark golden brown for links */  
-    font-weight: bold; /* Bold to make the link stand out */
-    background-color: #f3e5c0; /* Subtle background highlight */
-    padding: 3px 5px; /* Padding to make it more prominent */
-    border-radius: 5px; /* Rounded corners for a button-like appearance */
-    text-decoration: none; /* Remove underline */
-    font-size: 1.1em; /* Slightly larger font size for emphasis */
+    color: #5c4023;
+    font-weight: bold;
+    background: linear-gradient(135deg, #f5ead6 0%, #e8d9be 100%);
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 2px solid #c4a265;
+    text-decoration: none;
+    display: inline-block;
+    margin: 8px 4px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.15);
 }
 
 a:hover {
-    text-decoration: underline; /* Hover effect for links */
+    transform: translateY(-3px);
+    box-shadow: 4px 6px 15px rgba(0,0,0,0.25);
+    background: linear-gradient(135deg, #e8d9be 0%, #d9c9a8 100%);
+    border-color: #a68b5b;
+    text-decoration: none;
+}
+
+a:active {
+    transform: translateY(-1px);
+    box-shadow: 2px 3px 8px rgba(0,0,0,0.2);
+}
+
+/* Better list styling */
+ul, ol {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 20px 20px 20px 45px;
+    border-radius: 10px;
+    border-left: 4px solid #7e5e31;
+    margin: 20px 0;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+}
+
+li {
+    margin-bottom: 12px;
+    padding-left: 8px;
+    line-height: 1.6;
+}
+
+/* Video and media styling */
+video, iframe {
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    max-width: 100%;
+    margin: 25px 0;
+    border: 3px solid #c4a265;
+}
+
+/* Table styling for emotions table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: rgba(255,255,255,0.7);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+th {
+    background: linear-gradient(135deg, #7e5e31, #a68b5b);
+    color: white;
+    padding: 15px;
+    font-family: 'Cinzel', serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0d5c5;
+}
+
+tr:hover {
+    background: rgba(196, 162, 101, 0.1);
+}
+
+/* Blockquote styling for important messages */
+blockquote {
+    background: linear-gradient(135deg, rgba(126, 94, 49, 0.1), rgba(196, 162, 101, 0.15));
+    border-left: 5px solid #7e5e31;
+    padding: 20px 25px;
+    margin: 25px 0;
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* Emphasis and strong text */
+strong, b {
+    color: #3d2914;
+    font-weight: 700;
+}
+
+em, i {
+    color: #5c4023;
+}
+
+/* Horizontal rule styling */
+hr {
+    border: none;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #c4a265, transparent);
+    margin: 30px 0;
 }
 
 /* Mobile-Specific Styling */
 @media (max-width: 600px) {
     body {
-        font-size: 18px; /* Slightly smaller font size for mobile */
-        line-height: 1.4; /* Adjust line height for smaller screens */
+        font-size: 16px;
+        line-height: 1.6;
     }
     
     tw-story {
-        padding: 15px;
-        max-width: 100%; /* Allow the story container to take up the full width on small screens */
-        margin: 0 auto;
-        background-color: rgba(255, 255, 255, 0.9); /* Increase opacity for better readability on mobile */
+        padding: 20px 15px;
+        max-width: 100%;
+        margin: 10px auto;
+        border-radius: 10px;
+        background-color: rgba(255, 255, 255, 0.92);
     }
 
     tw-passage {
-        font-size: 18px; /* Decrease text size for mobile readability */
-        max-width: 100%; /* Full width for text on small screens */
+        font-size: 18px;
+        max-width: 100%;
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.6em;
+        padding-bottom: 10px;
     }
 
     a {
-        font-size: 18px; /* Ensure link text isn't too small on mobile */
+        font-size: 16px;
+        padding: 12px 18px;
+        display: block;
+        text-align: center;
+        margin: 10px 0;
+    }
+    
+    ul, ol {
+        padding: 15px 15px 15px 35px;
     }
 }
 
 /* Large Desktop Screens */
 @media (min-width: 1200px) {
     tw-story {
-        max-width: 60%; /* Restrict width on large screens for better readability */
+        max-width: 55%;
+        padding: 40px;
     }
 
     tw-passage {
-        font-size: 24px; /* Slightly larger font size for large screens */
+        font-size: 24px;
+    }
+    
+    h1 {
+        font-size: 2.4em;
     }
 }
-</style><script role="script" id="twine-user-script" type="text/twine-javascript">// Dynamically load the Google Analytics script
+
+/* Extra smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+    background: #c4a265;
+    color: white;
+}
+
+::-moz-selection {
+    background: #c4a265;
+    color: white;
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript">// Dynamically load the Google Analytics script
 (function(){
     var gaScript = document.createElement('script');
     gaScript.async = true;
