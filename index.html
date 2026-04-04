@@ -104,332 +104,603 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 		<div id="init-lacking"><p>Browser lacks capabilities required to play.</p><p>Upgrade or switch to another browser.</p></div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<tw-storydata name="HealYourPa.in" startnode="81" creator="Twine" creator-version="2.9.2" format="SugarCube" format-version="2.37.3" ifid="CE210ACC-0486-4226-8F64-82BB19326DCA" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">.red-text {
-  font-size: 24px;
-  color: red;
-}
-.green-text {
-  font-size: 24px;
-  color: green;
-}
-.blue-text {
-  font-size: 24px;
-  color: blue;
-}
-.big-text {
-  font-size: 24px;
+	<tw-storydata name="HealYourPa.in" startnode="81" creator="Twine" creator-version="2.9.2" format="SugarCube" format-version="2.37.3" ifid="CE210ACC-0486-4226-8F64-82BB19326DCA" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+:root {
+    --paper: rgba(252, 247, 238, 0.96);
+    --paper-soft: rgba(246, 238, 223, 0.92);
+    --paper-deep: rgba(233, 221, 201, 0.96);
+    --ink: #2c1f15;
+    --ink-soft: #5f4a38;
+    --accent: #9c6c3c;
+    --accent-deep: #73471f;
+    --accent-soft: #d3b187;
+    --line: rgba(104, 77, 48, 0.22);
+    --line-strong: rgba(104, 77, 48, 0.38);
+    --shadow: 0 18px 42px rgba(52, 35, 21, 0.16);
+    --shadow-soft: 0 10px 26px rgba(52, 35, 21, 0.10);
+    --radius: 28px;
+    --content-width: 44rem;
 }
 
-/* For the secret-dot links (periods) */
+.red-text {
+    color: #8e342e;
+    font-size: 1.15em;
+}
+
+.green-text {
+    color: #456b42;
+    font-size: 1.15em;
+}
+
+.blue-text {
+    color: #325a73;
+    font-size: 1.15em;
+}
+
+.big-text {
+    font-size: 1.2em;
+}
+
 .secret-dot a {
     color: inherit !important;
     text-decoration: none !important;
     background: none !important;
-    padding: 0 !important;
     border: none !important;
-    cursor: text !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: default !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
 }
 
-/* ============================================
-   IMPROVED STYLING - January 2025
-   ============================================ */
-
-/* Google Font Import - Cinzel for elegant headings */
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
-
-/* Style the main menu bar (on the left in SugarCube) */
-#ui-bar {
-    background-image: url('parchment1.jpeg');
-    background-size: cover;
-    background-position: center;
-    color: black;
-    border: 1px solid #b0976d;
+html {
+    scroll-behavior: smooth;
+    background-color: #efe4cf;
 }
 
-#menu a {
-    color: black !important;
-    background-color: rgba(255, 255, 255, 0.8);
-    text-decoration: none;
-    border: 1px solid #7e5e31;
-    padding: 10px 15px;
-    border-radius: 5px;
-    display: block;
-    text-align: center;
-    transition: all 0.3s ease;
-}
-
-#menu a:hover, #menu a:active {
-    color: black !important;
-    background-color: rgba(255, 255, 255, 0.95);
-    text-decoration: none;
-    transform: translateX(3px);
-}
-
-#menu a[aria-disabled="true"] {
-    color: #b0b0b0 !important;
-    background-color: #f0f0f0;
-    border: 1px solid #d0d0d0;
-    cursor: not-allowed;
-    opacity: 0.7;
-}
-
-/* Universal Styling */
 body {
-    background-color: #f7e7ce;
-    background-image: url('parchment2.jpeg');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-    color: #2c1810;
-    font-family: 'Georgia', serif;
-    line-height: 1.8;
-    margin: 0;
-    padding: 0;
+    background:
+        linear-gradient(180deg, rgba(55, 35, 19, 0.08) 0%, rgba(55, 35, 19, 0.02) 18%, rgba(55, 35, 19, 0) 38%),
+        radial-gradient(circle at top, rgba(255, 250, 242, 0.72) 0%, rgba(250, 244, 233, 0.2) 38%, rgba(250, 244, 233, 0) 62%),
+        url('parchment2.jpeg') center/cover fixed;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 0.01em;
+    line-height: 1.72;
 }
 
-tw-story {
-    background-color: rgba(255, 255, 255, 0.85);
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    max-width: 90%;
-    margin: 20px auto;
-    border: 1px solid rgba(126, 94, 49, 0.3);
+#story {
+    margin-top: 2.2rem;
+    margin-bottom: 3rem;
 }
 
-tw-passage {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 15px;
-    font-size: 22px;
-    animation: fadeIn 0.6s ease-out;
+#passages {
+    max-width: var(--content-width);
 }
 
-/* Fade-in animation for passages */
-@keyframes fadeIn {
-    from { 
-        opacity: 0; 
-        transform: translateY(15px); 
-    }
-    to { 
-        opacity: 1; 
-        transform: translateY(0); 
-    }
-}
-
-/* Elegant headings with Cinzel font */
-h1 {
-    font-family: 'Cinzel', 'Georgia', serif;
-    color: #3d2914;
-    font-size: 2em;
-    font-weight: 600;
-    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-    border-bottom: 3px solid #c4a265;
-    padding-bottom: 12px;
-    margin-bottom: 25px;
-    letter-spacing: 1px;
-}
-
-h2 {
-    font-family: 'Cinzel', 'Georgia', serif;
-    color: #4a3520;
-    font-size: 1.5em;
-    border-bottom: 2px solid #d4b896;
-    padding-bottom: 8px;
-}
-
-/* Improved paragraph styling */
-p {
-    margin-bottom: 1.3em;
+.passage {
+    background: linear-gradient(180deg, var(--paper) 0%, var(--paper-soft) 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    padding: clamp(1.7rem, 2vw, 2.6rem) clamp(1.25rem, 2.4vw, 2.8rem);
     text-align: left;
 }
 
-/* Animated link buttons */
-a {
-    color: #5c4023;
-    font-weight: bold;
-    background: linear-gradient(135deg, #f5ead6 0%, #e8d9be 100%);
-    padding: 10px 20px;
-    border-radius: 8px;
-    border: 2px solid #c4a265;
-    text-decoration: none;
-    display: inline-block;
-    margin: 8px 4px;
+.passage > :first-child {
+    margin-top: 0;
+}
+
+.passage > :last-child {
+    margin-bottom: 0;
+}
+
+.passage > * + * {
+    margin-top: 1.05rem;
+}
+
+.passage h1,
+.passage h2,
+.passage h3 {
+    color: var(--ink);
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+}
+
+.passage h1 {
+    border-bottom: 1px solid var(--line-strong);
+    font-size: clamp(1.75rem, 2.3vw, 2.5rem);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.7rem;
+}
+
+.passage h2 {
+    font-size: clamp(1.35rem, 1.7vw, 1.8rem);
+    margin-bottom: 0.9rem;
+}
+
+.passage h1 + p {
+    color: var(--ink-soft);
+    font-size: 1.08em;
+}
+
+.passage p,
+.passage li,
+.passage td,
+.passage th,
+.passage label {
     font-size: 1em;
-    transition: all 0.3s ease;
-    box-shadow: 2px 3px 8px rgba(0,0,0,0.15);
 }
 
-a:hover {
-    transform: translateY(-3px);
-    box-shadow: 4px 6px 15px rgba(0,0,0,0.25);
-    background: linear-gradient(135deg, #e8d9be 0%, #d9c9a8 100%);
-    border-color: #a68b5b;
-    text-decoration: none;
+.passage p {
+    margin: 0;
 }
 
-a:active {
-    transform: translateY(-1px);
-    box-shadow: 2px 3px 8px rgba(0,0,0,0.2);
-}
-
-/* Better list styling */
-ul, ol {
-    background: rgba(255, 255, 255, 0.6);
-    padding: 20px 20px 20px 45px;
-    border-radius: 10px;
-    border-left: 4px solid #7e5e31;
-    margin: 20px 0;
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
-}
-
-li {
-    margin-bottom: 12px;
-    padding-left: 8px;
-    line-height: 1.6;
-}
-
-/* Video and media styling */
-video, iframe {
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-    max-width: 100%;
-    margin: 25px 0;
-    border: 3px solid #c4a265;
-}
-
-/* Table styling for emotions table */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 20px 0;
-    background: rgba(255,255,255,0.7);
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-}
-
-th {
-    background: linear-gradient(135deg, #7e5e31, #a68b5b);
-    color: white;
-    padding: 15px;
-    font-family: 'Cinzel', serif;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-td {
-    padding: 12px 15px;
-    border-bottom: 1px solid #e0d5c5;
-}
-
-tr:hover {
-    background: rgba(196, 162, 101, 0.1);
-}
-
-/* Blockquote styling for important messages */
-blockquote {
-    background: linear-gradient(135deg, rgba(126, 94, 49, 0.1), rgba(196, 162, 101, 0.15));
-    border-left: 5px solid #7e5e31;
-    padding: 20px 25px;
-    margin: 25px 0;
-    border-radius: 0 10px 10px 0;
-    font-style: italic;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-}
-
-/* Emphasis and strong text */
-strong, b {
-    color: #3d2914;
+.passage strong,
+.passage b {
+    color: var(--ink);
     font-weight: 700;
 }
 
-em, i {
-    color: #5c4023;
+.passage em,
+.passage i {
+    color: var(--accent-deep);
 }
 
-/* Horizontal rule styling */
-hr {
+.passage ul,
+.passage ol {
+    background: rgba(255, 251, 244, 0.68);
+    border: 1px solid rgba(104, 77, 48, 0.12);
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    margin: 1.35rem 0;
+    padding: 1.1rem 1.3rem 1.1rem 2.2rem;
+}
+
+.passage li + li {
+    margin-top: 0.55rem;
+}
+
+.passage table {
+    background: rgba(255, 252, 247, 0.86);
+    border-collapse: collapse;
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    margin: 1.4rem 0;
+    overflow: hidden;
+    width: 100%;
+}
+
+.passage th {
+    background: linear-gradient(180deg, #8d6137 0%, #73471f 100%);
+    color: #fff8ee;
+    letter-spacing: 0.08em;
+    padding: 0.85rem 0.95rem;
+    text-transform: uppercase;
+}
+
+.passage td {
+    border-bottom: 1px solid rgba(104, 77, 48, 0.10);
+    padding: 0.8rem 0.95rem;
+}
+
+.passage tr:last-child td {
+    border-bottom: none;
+}
+
+.passage blockquote,
+.testimonial {
+    background: linear-gradient(180deg, rgba(255, 251, 244, 0.88) 0%, rgba(244, 234, 216, 0.88) 100%);
+    border: 1px solid rgba(104, 77, 48, 0.14);
+    border-left: 4px solid var(--accent);
+    border-radius: 22px;
+    box-shadow: var(--shadow-soft);
+    margin: 1.5rem 0;
+    padding: 1.2rem 1.35rem;
+}
+
+.testimonial p {
+    font-size: 1.08em;
+}
+
+.testimonial cite {
+    color: var(--ink-soft);
+    display: block;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.78em;
+    letter-spacing: 0.12em;
+    margin-top: 1rem;
+    text-transform: uppercase;
+}
+
+.passage hr {
+    background: linear-gradient(90deg, transparent 0%, rgba(156, 108, 60, 0.75) 18%, rgba(211, 177, 135, 0.95) 50%, rgba(156, 108, 60, 0.75) 82%, transparent 100%);
     border: none;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, #c4a265, transparent);
-    margin: 30px 0;
+    height: 1px;
+    margin: 1.9rem 0;
 }
 
-/* Mobile-Specific Styling */
-@media (max-width: 600px) {
-    body {
-        font-size: 16px;
-        line-height: 1.6;
-    }
-    
-    tw-story {
-        padding: 20px 15px;
-        max-width: 100%;
-        margin: 10px auto;
-        border-radius: 10px;
-        background-color: rgba(255, 255, 255, 0.92);
-    }
-
-    tw-passage {
-        font-size: 18px;
-        max-width: 100%;
-        padding: 10px;
-    }
-    
-    h1 {
-        font-size: 1.6em;
-        padding-bottom: 10px;
-    }
-
-    a {
-        font-size: 16px;
-        padding: 12px 18px;
-        display: block;
-        text-align: center;
-        margin: 10px 0;
-    }
-    
-    ul, ol {
-        padding: 15px 15px 15px 35px;
-    }
+.passage img,
+.passage video,
+.passage iframe,
+.responsive-video,
+.feedback-frame {
+    background: rgba(251, 247, 239, 0.92);
+    border: 1px solid rgba(104, 77, 48, 0.18);
+    border-radius: 22px;
+    box-shadow: var(--shadow-soft);
+    display: block;
+    margin: 1.45rem auto;
+    max-width: 100%;
+    width: 100%;
 }
 
-/* Large Desktop Screens */
-@media (min-width: 1200px) {
-    tw-story {
-        max-width: 55%;
-        padding: 40px;
-    }
-
-    tw-passage {
-        font-size: 24px;
-    }
-    
-    h1 {
-        font-size: 2.4em;
-    }
+.feedback-frame {
+    min-height: 76rem;
 }
 
-/* Extra smooth scrolling */
-html {
-    scroll-behavior: smooth;
+.feedback-shell {
+    background: rgba(255, 251, 244, 0.58);
+    border: 1px solid rgba(104, 77, 48, 0.12);
+    border-radius: 24px;
+    padding: 0.8rem;
 }
 
-/* Selection color */
+.intro-note {
+    color: var(--ink-soft);
+    font-size: 1.02em;
+}
+
+.checklist-grid {
+    display: grid;
+    gap: 0.8rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin: 1.4rem 0;
+}
+
+.checklist-grid label {
+    align-items: center;
+    background: rgba(255, 251, 244, 0.78);
+    border: 1px solid rgba(104, 77, 48, 0.14);
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+    color: var(--ink);
+    display: flex;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+}
+
+.checklist-grid input[type=checkbox] {
+    accent-color: var(--accent);
+    flex: 0 0 auto;
+    height: 1.05rem;
+    width: 1.05rem;
+}
+
+.passage a.link-internal,
+.passage a.link-external {
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(115, 71, 31, 0.22);
+    box-shadow: none;
+    color: var(--accent-deep);
+    display: inline;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 0;
+    padding: 0.02em 0;
+    text-decoration: none;
+    text-transform: none;
+    transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+
+.passage a.link-internal:hover,
+.passage a.link-external:hover {
+    border-color: rgba(115, 71, 31, 0.45);
+    color: #4f3117;
+    text-decoration: none;
+}
+
+.passage a.macro-link {
+    align-items: center;
+    background: linear-gradient(180deg, #fffaf0 0%, #f2e3ca 100%);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    box-shadow: var(--shadow-soft);
+    color: var(--accent-deep) !important;
+    display: flex;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.84em;
+    font-weight: 600;
+    justify-content: center;
+    letter-spacing: 0.1em;
+    margin: 0.75rem auto;
+    max-width: 23rem;
+    padding: 0.95rem 1.35rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.passage a.macro-link:hover {
+    background: linear-gradient(180deg, #fffdf7 0%, #efd8b5 100%);
+    box-shadow: 0 14px 28px rgba(52, 35, 21, 0.14);
+    color: #5a3617 !important;
+    transform: translateY(-1px);
+}
+
+.passage p:has(> a.link-internal:only-child),
+.passage p:has(> a.link-external:only-child),
+.passage p:has(> a.macro-link:only-child) {
+    margin: 0.85rem 0;
+    text-align: center;
+}
+
+.passage p:has(> a.link-internal:only-child) > a.link-internal,
+.passage p:has(> a.link-external:only-child) > a.link-external,
+.passage p:has(> a.macro-link:only-child) > a.macro-link,
+.cover-cta a {
+    align-items: center;
+    background: linear-gradient(180deg, #fffaf0 0%, #f2e3ca 100%);
+    border: 1px solid var(--line-strong);
+    border-bottom: none;
+    border-radius: 999px;
+    box-shadow: var(--shadow-soft);
+    color: var(--accent-deep) !important;
+    display: inline-flex !important;
+    font-family: 'Cinzel', Georgia, serif !important;
+    font-size: 0.84em !important;
+    font-weight: 600 !important;
+    justify-content: center;
+    letter-spacing: 0.1em !important;
+    margin: 0 !important;
+    min-width: min(100%, 23rem);
+    padding: 0.95rem 1.35rem !important;
+    text-align: center;
+    text-transform: uppercase !important;
+}
+
+.passage p:has(> a.link-internal:only-child) > a.link-internal:hover,
+.passage p:has(> a.link-external:only-child) > a.link-external:hover,
+.passage p:has(> a.macro-link:only-child) > a.macro-link:hover,
+.cover-cta a:hover {
+    background: linear-gradient(180deg, #fffdf7 0%, #efd8b5 100%);
+    box-shadow: 0 14px 28px rgba(52, 35, 21, 0.14);
+    color: #5a3617 !important;
+    transform: translateY(-1px);
+}
+
+.cover-shell {
+    overflow: hidden;
+    position: relative;
+    border-radius: 32px;
+    box-shadow: var(--shadow);
+}
+
+.cover-art {
+    border: none !important;
+    border-radius: 32px !important;
+    box-shadow: none !important;
+    display: block;
+    margin: 0 !important;
+}
+
+.cover-overlay {
+    background: linear-gradient(180deg, rgba(33, 21, 13, 0.28) 0%, rgba(33, 21, 13, 0.72) 100%);
+    border: 1px solid rgba(255, 244, 228, 0.22);
+    border-radius: 24px;
+    bottom: 1rem;
+    color: #fff7ec;
+    left: 1rem;
+    padding: 1rem 1rem 1.1rem;
+    position: absolute;
+    right: 1rem;
+    text-align: center;
+}
+
+.cover-kicker {
+    color: #f0d7af;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.72em;
+    letter-spacing: 0.18em;
+    margin: 0 0 0.35rem;
+    text-transform: uppercase;
+}
+
+.cover-subtitle {
+    color: rgba(255, 247, 234, 0.92);
+    margin: 0 0 0.95rem;
+}
+
+#ui-bar {
+    background:
+        linear-gradient(180deg, rgba(250, 243, 230, 0.96) 0%, rgba(234, 220, 198, 0.96) 100%),
+        url('parchment1.jpeg') center/cover;
+    border-right: 1px solid var(--line-strong);
+    box-shadow: 12px 0 28px rgba(52, 35, 21, 0.10);
+    color: var(--ink);
+}
+
+#ui-bar::before {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.30) 0%, rgba(255, 255, 255, 0) 18%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+}
+
+#ui-bar-tray,
+#ui-bar-body {
+    position: relative;
+    z-index: 1;
+}
+
+#ui-bar-body {
+    padding: 0 1.35rem 1.5rem;
+}
+
+#story-title {
+    color: var(--ink);
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.68rem;
+    letter-spacing: 0.08em;
+}
+
+#story-caption,
+#story-author,
+#ui-bar-body,
+#menu {
+    color: var(--ink-soft);
+}
+
+#ui-bar hr {
+    border-color: rgba(104, 77, 48, 0.18);
+}
+
+#menu li {
+    border-top: none !important;
+    margin-top: 0.65rem;
+}
+
+#menu li:first-child {
+    margin-top: 0;
+}
+
+#menu li a {
+    background: rgba(255, 250, 242, 0.72);
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    color: var(--accent-deep) !important;
+    display: block;
+    letter-spacing: 0.05em;
+    padding: 0.85rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    text-transform: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#menu li a:hover,
+#menu li a:active {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(104, 77, 48, 0.28);
+    box-shadow: 0 14px 28px rgba(52, 35, 21, 0.12);
+    transform: translateY(-1px);
+}
+
+#ui-bar-tray button,
+#ui-bar-history button,
+#ui-dialog button,
+button {
+    background: rgba(255, 248, 238, 0.88);
+    border: 1px solid rgba(104, 77, 48, 0.24);
+    border-radius: 999px;
+    color: var(--accent-deep);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#ui-bar-tray button:hover,
+#ui-bar-history button:hover,
+#ui-dialog button:hover,
+button:hover {
+    background: rgba(255, 253, 249, 0.98);
+    border-color: rgba(104, 77, 48, 0.38);
+    transform: translateY(-1px);
+}
+
+#ui-dialog-titlebar {
+    background: linear-gradient(180deg, #8d6137 0%, #73471f 100%);
+}
+
+#ui-dialog-title {
+    color: #fff8ee;
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.08em;
+}
+
+#ui-dialog-body {
+    background: linear-gradient(180deg, rgba(252, 247, 238, 0.98) 0%, rgba(242, 233, 216, 0.97) 100%);
+    border-color: rgba(104, 77, 48, 0.20);
+    color: var(--ink);
+}
+
+input,
+select,
+textarea {
+    color: var(--ink);
+    border-color: rgba(104, 77, 48, 0.22);
+}
+
 ::selection {
-    background: #c4a265;
-    color: white;
+    background: rgba(156, 108, 60, 0.26);
+    color: var(--ink);
 }
 
 ::-moz-selection {
-    background: #c4a265;
-    color: white;
+    background: rgba(156, 108, 60, 0.26);
+    color: var(--ink);
+}
+
+@media (max-width: 900px) {
+    body {
+        font-size: 19px;
+    }
+
+    #story {
+        margin-top: 1rem;
+    }
+
+    .passage {
+        border-radius: 22px;
+        padding: 1.35rem 1.1rem 1.6rem;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 18px;
+        line-height: 1.62;
+    }
+
+    .passage h1 {
+        font-size: 1.55rem;
+    }
+
+    .passage ul,
+    .passage ol {
+        padding: 1rem 1rem 1rem 1.8rem;
+    }
+
+    .feedback-frame {
+        min-height: 88rem;
+    }
+
+    .cover-overlay {
+        left: 0.8rem;
+        right: 0.8rem;
+    }
+
+    .passage p:has(> a.link-internal:only-child) > a.link-internal,
+    .passage p:has(> a.link-external:only-child) > a.link-external,
+    .passage p:has(> a.macro-link:only-child) > a.macro-link,
+    .cover-cta a {
+        min-width: 100%;
+    }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">// Dynamically load the Google Analytics script
 (function(){
+    var gaIds = ['G-KGBBHS0BYQ', 'G-ZEMND29PQZ'];
     var gaScript = document.createElement('script');
     gaScript.async = true;
-    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-KGBBHS0BYQ';
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + gaIds[0];
     document.head.appendChild(gaScript);
 
     window.dataLayer = window.dataLayer || [];
@@ -437,19 +708,17 @@ html {
     window.gtag = gtag;
     gtag('js', new Date());
 
-    gtag('config', 'G-KGBBHS0BYQ');
+    gaIds.forEach(function(id) {
+        gtag('config', id);
+    });
 })();
 
-window.trackDecision = function(decisionLabel) {       
-  console.log("In the function trackdecision");
-    if (window.gtag && typeof gtag === "function") {
-      console.log("In the gtag==function trackdecision");
-        gtag('event', 'make_decision', {
+window.trackDecision = function(decisionLabel) {
+    if (window.gtag && typeof window.gtag === "function") {
+        window.gtag('event', 'make_decision', {
             'event_category': 'Story Decisions',
             'event_label': decisionLabel
         });
-    } else {
-        console.error("Google Analytics not available.");
     }
 };
 
@@ -471,14 +740,14 @@ Have you seen a licensed medical doctor about this pain?
 
 [[Yes-&gt;I have seen a doctor]]
 
-[[No-&gt;I have not not seen a doctor]]</tw-passagedata><tw-passagedata pid="5" name="Pain less than six months" tags="" position="400,475" size="100,100">Our body generally needs about 3 to 6 months to physically heal. Given that your pain is less than six months, I recommend that you do not take this program and allow your body to heal.
+[[No-&gt;I have not seen a doctor]]</tw-passagedata><tw-passagedata pid="5" name="Pain less than six months" tags="" position="400,475" size="100,100">Our body generally needs about 3 to 6 months to physically heal. Given that your pain is less than six months, I recommend that you do not take this program and allow your body to heal.
 
 [[Exit-&gt;Short exit]]</tw-passagedata><tw-passagedata pid="6" name="I have seen a doctor" tags="" position="875,200" size="100,100">&lt;h1&gt;Life Threatening&lt;/h1&gt;
 Is your diagnosis life threatening?
 
 [[Yes-&gt;Diagnosis is life threatening]]
 
-[[No-&gt;My diagnosis is not life threatening]]</tw-passagedata><tw-passagedata pid="7" name="I have not not seen a doctor" tags="" position="600,425" size="100,100">&lt;h1&gt;Please see a medical doctor&lt;/h1&gt;
+[[No-&gt;My diagnosis is not life threatening]]</tw-passagedata><tw-passagedata pid="7" name="I have not seen a doctor" tags="" position="600,425" size="100,100">&lt;h1&gt;Please see a medical doctor&lt;/h1&gt;
 I do not recommend that you take this program unless you have a diagnosis from a doctor. There are several diseases that are not mind-body related. 
 
 [[Exit-&gt;Short exit]]</tw-passagedata><tw-passagedata pid="8" name="Diagnosis is life threatening" tags="" position="750,600" size="100,100">I do not recommend you take this program if your diagnosis is life-threatening. I recommend you follow the advice of your doctor to do whatever you need to do to come to a stable state.
@@ -674,14 +943,14 @@ Would you agree that some or all of these bring stress and tension into your lif
 
 [[Yes I agree, one or more of these add stress and tension to my life]]
 
-[[No, I am completetely a stress free person and nothing brings me stress-&gt;Stop]]
+[[No, I am completely stress-free and nothing brings me stress-&gt;Stop]]
 
 </tw-passagedata><tw-passagedata pid="29" name="Yes I agree, one or more of these add stress and tension to my life" tags="A-list-of-things" position="2325,475" size="100,100">&lt;h1&gt;Personality Traits&lt;/h1&gt;
 Great, I&#39;m glad you&#39;re open to noticing that you have stress and tension in your life. It&#39;s normal to have it, don&#39;t worry.
 
 Now let&#39;s consider some personality traits.
 
-&lt;div&gt;
+&lt;div class=&quot;checklist-grid&quot;&gt;
   &lt;label&gt;&lt;input type=&quot;checkbox&quot; onclick=&quot;trackDecision(&#39;Perfectionist&#39;)&quot;&gt; Perfectionist&lt;/label&gt;
   &lt;label&gt;&lt;input type=&quot;checkbox&quot; onclick=&quot;trackDecision(&#39;People Pleaser&#39;)&quot;&gt; People Pleaser&lt;/label&gt;
   &lt;label&gt;&lt;input type=&quot;checkbox&quot; onclick=&quot;trackDecision(&#39;Do Gooder&#39;)&quot;&gt; Do Gooder&lt;/label&gt;
@@ -818,10 +1087,10 @@ The following is necessary before taking this program:
   &lt;li&gt;Your diagnosis is not life-threatening&lt;/li&gt;
   &lt;li&gt;Your pain has been present for more than six months&lt;/li&gt;
 &lt;/ul&gt;
-The following are fundamentals understandings key to your healing:
+The following are fundamental understandings that are key to your healing:
 &lt;ul&gt;
   &lt;li&gt;The parts of the brain that experience emotional pain and physical pain overlap&lt;/li&gt;
-  &lt;li&gt;100% percent of pain is experienced by the brain&lt;/li&gt;
+  &lt;li&gt;100% of pain is experienced by the brain&lt;/li&gt;
   &lt;li&gt;Physical imperfections, usually attributed to the cause of pain, are common across the population&lt;/li&gt;
   &lt;li&gt;Emotions are expressed as sensations in the body (e-motion)&lt;/li&gt;
   &lt;li&gt;Chronic pain originates from a significant event that is out of our control&lt;/li&gt;
@@ -898,24 +1167,14 @@ This is a list of common emotions that //when unprocessed// keep people in pain.
     &lt;td&gt;Annoyed&lt;/td&gt;
   &lt;/tr&gt;
 &lt;/table&gt;
-This program keeps things to the necessary minimum. 
-This is list is extremely small. 
+This program keeps things to the necessary minimum.
+This list is intentionally small.
 
 Lets talk more about these emotions.
 
 [[I have experienced all of these emotions at some point in my life]]
 
 [[I have only experienced some of these emotions but not all]]
-
-&lt;!-- Google tag (gtag.js) --&gt;
-&lt;script async src=&quot;https://www.googletagmanager.com/gtag/js?id=G-ZEMND29PQZ&quot;&gt;&lt;/script&gt;
-&lt;script&gt;
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag(&#39;js&#39;, new Date());
-
-  gtag(&#39;config&#39;, &#39;G-ZEMND29PQZ&#39;);
-&lt;/script&gt;
 
 </tw-passagedata><tw-passagedata pid="42" name="I have experienced all of these emotions at some point in my life" tags="" position="450,1100" size="100,100">&lt;h1&gt;The Special Case of Anger&lt;/h1&gt;
 Excellent.
@@ -926,18 +1185,12 @@ Let&#39;s talk about one emotion in particular that is often uncomfortable for m
 
 Watch this video and notice how Sheldon (the character wearing a jacket and red t-shirt) reacts when the guys (Howard and Raj) start arguing with each other. Listen to their tone of voice. Watching them argue triggers him and brings back his childhood memories of his parents anger. Notice Sheldons tone of voice and facial expressions. Watch the video again if you need to.
 
-&lt;style&gt;
-  .responsive-video {
-    width: 100%;
-    height: auto;
-  }
-&lt;/style&gt;
 &lt;video class=&quot;responsive-video&quot; controls&gt;
   &lt;source src=&quot;s3e7RajHowardFightingAndSheldonTriggered.mp4&quot; type=&quot;video/mp4&quot;&gt;
   Your browser does not support the video tag.
 &lt;/video&gt;
 
-Perhaps you can relate to Sheldon, having seen angry people, expecially your primary caregivers in your early childhood.
+Perhaps you can relate to Sheldon, having seen angry people, especially your primary caregivers in your early childhood.
 
 [[Let&#39;s explore your experience of anger-&gt;Anger]] </tw-passagedata><tw-passagedata pid="43" name="I have only experienced some of these emotions but not all" tags="" position="775,1300" size="100,100">If you have experienced only some of these emotions, but not all of them, then it&#39;s possible that you are holding yourself back from experiencing all of them. 
 
@@ -1095,17 +1348,11 @@ Now let&#39;s consider [[What was going on in your life when your pain began?]]
 
 
 
-</tw-passagedata><tw-passagedata pid="51" name="What was going on in your life when your pain began?" tags="" position="1200,1425" size="100,100">&lt;h1&gt;Lets Start When the Your Pain Began&lt;/h1&gt;
-Ok, first step is to emotionally process what was going on in your life when you pain first began. First let&#39;s watch this short clip from the Big Bang Theory.
+</tw-passagedata><tw-passagedata pid="51" name="What was going on in your life when your pain began?" tags="" position="1200,1425" size="100,100">&lt;h1&gt;Let&#39;s Start When Your Pain Began&lt;/h1&gt;
+Ok, the first step is to emotionally process what was going on in your life when your pain first began. First, let&#39;s watch this short clip from The Big Bang Theory.
 
-You can see in this clip see the character Sheldon seems quite calm and happy, despite the fact that his girlfriend recently broke up with him. He even jokes about it. However, when he is pressed, his anger comes out. This clip is an example of things that are out of our control and we seem to pretend that everything is ok until unexpectely, an unprocessed emotion, in this case anger, shows up.
+In this clip, Sheldon seems quite calm and happy, despite the fact that his girlfriend recently broke up with him. He even jokes about it. However, when he is pressed, his anger comes out. This clip is an example of things that can be outside our control, and how we can pretend everything is fine until, unexpectedly, an unprocessed emotion, in this case anger, rises to the surface.
 
-&lt;style&gt;
-  .responsive-video {
-    width: 100%;
-    height: auto;
-  }
-&lt;/style&gt;
 &lt;video class=&quot;responsive-video&quot; controls&gt;
   &lt;source src=&quot;S9E7AmyBreakupHumor2Anger.mp4&quot; type=&quot;video/mp4&quot;&gt;
   Your browser does not support the video tag.
@@ -1855,73 +2102,40 @@ Please use the back button in the top left toolbar to return to your previous pa
 [[Feedback]]
 [[Contact Me]]
 [[Copyright]]
-</tw-passagedata><tw-passagedata pid="78" name="Feedback" tags="" position="575,775" size="100,100">[[Yes I have read the whole book and I&#39;m ready to give my feedback]]
+</tw-passagedata><tw-passagedata pid="78" name="Feedback" tags="" position="575,775" size="100,100">&lt;h1&gt;Feedback&lt;/h1&gt;
+Your thoughts help refine this book and make it more useful for future readers. If you are ready, choose the option that best describes you.
 
-[[No I have not read the whole book but I&#39;m ready to give my feedback anyway|Yes I have read the whole book and I&#39;m ready to give my feedback]]
-</tw-passagedata><tw-passagedata pid="79" name="Yes I have read the whole book and I&#39;m ready to give my feedback" tags="" position="375,950" size="100,100">&lt;iframe src=&quot;https://docs.google.com/forms/d/e/1FAIpQLSfGyrPrs188ErKnf8R6J2thM7mQhvJbaB6eMdbypKnjLRGr8w/viewform?embedded=true&quot; width=&quot;640&quot; height=&quot;1237&quot; frameborder=&quot;0&quot; marginheight=&quot;0&quot; marginwidth=&quot;0&quot;&gt;Loading…&lt;/iframe&gt;</tw-passagedata><tw-passagedata pid="80" name="Testimonials" tags="" position="200,475" size="100,100">       The best thing about your program for me is the emotion meditation. It 100% keeps me out of story telling mode, so this is the first time I&#39;ve actually grasped how to feel emotions without thinking about them. 		
-        I went kayaking last week for the first time with NO sciatica afterwards.  I was so surprised that I went a second time and again, no sciatica.  My husband and I also had an argument last week, and that usually causes me tension afterwards, but I was fine.   So I&#39;m seeing results and will definitely continue with the daily journaling and emotional meditation.  Your program is excellent!
+[[I have read the whole book and I&#39;m ready to give feedback-&gt;Yes I have read the whole book and I&#39;m ready to give my feedback]]
 
--M.L.</tw-passagedata><tw-passagedata pid="81" name="Cover" tags="" position="300,25" size="100,100">&lt;div style=&quot;position: relative; text-align: center; display: inline-block;&quot;&gt;
-    &lt;!-- Image --&gt;
-    &lt;img src=&quot;title-flowery-good.jpeg&quot; alt=&quot;Cover&quot; style=&quot;width: 100%; height: auto;&quot;/&gt;
-
-    &lt;!-- Glowing button --&gt;
-    &lt;span class=&quot;glow-button&quot;&gt;&lt;&lt;link &quot;BEGIN v4.6&quot;&gt;&gt;&lt;&lt;goto &quot;Begin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/span&gt;
+[[I have not finished the whole book, but I would still like to give feedback-&gt;Yes I have read the whole book and I&#39;m ready to give my feedback]]
+</tw-passagedata><tw-passagedata pid="79" name="Yes I have read the whole book and I&#39;m ready to give my feedback" tags="" position="375,950" size="100,100">&lt;h1&gt;Share Your Feedback&lt;/h1&gt;
+&lt;p class=&quot;intro-note&quot;&gt;Thank you for taking the time to share your experience. Your comments help shape future revisions of this interactive book.&lt;/p&gt;
+&lt;div class=&quot;feedback-shell&quot;&gt;
+&lt;iframe class=&quot;feedback-frame&quot; src=&quot;https://docs.google.com/forms/d/e/1FAIpQLSfGyrPrs188ErKnf8R6J2thM7mQhvJbaB6eMdbypKnjLRGr8w/viewform?embedded=true&quot; width=&quot;640&quot; height=&quot;1237&quot; frameborder=&quot;0&quot; marginheight=&quot;0&quot; marginwidth=&quot;0&quot;&gt;Loading...&lt;/iframe&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="80" name="Testimonials" tags="" position="200,475" size="100,100">&lt;h1&gt;What Readers Say&lt;/h1&gt;
+&lt;blockquote class=&quot;testimonial&quot;&gt;
+&lt;p&gt;The best thing about your program for me is the emotion meditation. It 100% keeps me out of storytelling mode, so this is the first time I&#39;ve actually grasped how to feel emotions without thinking about them.&lt;/p&gt;
+&lt;p&gt;I went kayaking last week for the first time with no sciatica afterward. I was so surprised that I went a second time and, again, no sciatica. My husband and I also had an argument last week, and that usually causes tension afterward, but I was fine. So I&#39;m seeing results and will definitely continue with the daily journaling and emotional meditation. Your program is excellent.&lt;/p&gt;
+&lt;cite&gt;M.L.&lt;/cite&gt;
+&lt;/blockquote&gt;</tw-passagedata><tw-passagedata pid="81" name="Cover" tags="" position="300,25" size="100,100">&lt;div class=&quot;cover-shell&quot;&gt;
+    &lt;img class=&quot;cover-art&quot; src=&quot;title-flowery-good.jpeg&quot; alt=&quot;HealYourPa.in cover&quot; /&gt;
+    &lt;div class=&quot;cover-overlay&quot;&gt;
+        &lt;p class=&quot;cover-kicker&quot;&gt;Interactive Guide&lt;/p&gt;
+        &lt;p class=&quot;cover-subtitle&quot;&gt;A calm, step-by-step reading experience about chronic pain, emotions, and healing.&lt;/p&gt;
+        &lt;span class=&quot;cover-cta&quot;&gt;&lt;&lt;link &quot;Begin Reading&quot;&gt;&gt;&lt;&lt;goto &quot;Begin&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/span&gt;
+    &lt;/div&gt;
 &lt;/div&gt;
-
-&lt;style&gt;
-    /* Container for button and image */
-    div {
-        max-width: 100%;
-    }
-
-    /* Glowing button */
-    .glow-button {
-        position: absolute;
-        bottom: 10px; /* Adjust this value to move the button up/down */
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 10px 20px;
-        font-size: 18px;
-        color: white !important;
-        background-color: #D4AF37;
-        text-decoration: none;
-        border-radius: 5px;
-        box-shadow: 0 0 15px rgba(0, 191, 255, 0.75), 0 0 15px rgba(0, 191, 255, 0.75);
-        transition: box-shadow 0.3s ease-in-out;
-    }
-
-    .glow-button:hover {
-        box-shadow: 0 0 25px rgba(0, 191, 255, 1), 0 0 25px rgba(0, 191, 255, 1);
-    }
-
-    /* Make sure the image is responsive */
-    img {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-&lt;/style&gt;
 </tw-passagedata><tw-passagedata pid="82" name="Visualization" tags="" position="1350,1600" size="100,100">&lt;h1&gt;The Rope of Emotions&lt;/h1&gt;
 Here is a visualization of the process. Imagine that the emotions are on a rope and you are pulling the rope. You can only feel the emotion that your hands are touching on the rope. So you label this emotion, and then you pull the rope, and then your hands feel the next emotion, and you label that one, and so on.
 
 There is no rule to this. The same emotion may come up. A new one may come up. A previous emotion that had come up may return. Just trust the rope is presenting you with what you are feeling right now, and keep labeling. Trust the rope. It will get you to safety if you just allow this process. Remember NOT to filter out anger and rage.
-&lt;div style=&quot;position: relative; text-align: center; display: inline-block;&quot;&gt;
-    &lt;!-- Image --&gt;
-    &lt;img src=&quot;emotional-rope.jpg&quot; alt=&quot;Cover&quot; style=&quot;width: 100%; height: auto;&quot;/&gt;
-&lt;/div&gt;
+&lt;img src=&quot;emotional-rope.jpg&quot; alt=&quot;Illustration of the rope of emotions&quot; /&gt;
 
 [[Let&#39;s create this into screen by screen easy to follow steps]]
 </tw-passagedata><tw-passagedata pid="83" name="Contact Me" tags="" position="125,750" size="100,100">You can contact me via the [[feedback form-&gt;Feedback]].
 You can leave comments and your email address and I will reply to you directly.</tw-passagedata><tw-passagedata pid="84" name="SheldonTinman" tags="" position="350,150" size="100,100">&lt;h1&gt;But wait!&lt;/h1&gt;
-Before we begin, are you sure you want to read this book? 
-The consequence of reading this book shall help you become pain free but you may have a different experience of life after this. Watch this 30 second clip from the series &quot;The Big Bang Theory&quot; and decide if you really want to continue?
-&lt;style&gt;
-  .responsive-video {
-    width: 100%;
-    height: auto;
-  }
-&lt;/style&gt;
+Before we begin, are you sure you want to read this book?
+Reading it may help you become pain free, but it may also change how you experience life. Watch this 30-second clip from the series &quot;The Big Bang Theory&quot; and decide if you really want to continue.
 &lt;video class=&quot;responsive-video&quot; controls&gt;
   &lt;source src=&quot;S9E4TinManHeart-H264.mp4&quot; type=&quot;video/mp4&quot;&gt;
   Your browser does not support the video tag.
@@ -1935,7 +2149,7 @@ It can also be used to save or load your reading position.
 
 On a mobile device, the sidebar might need to be expanded using the arrow on the top left.
 
-You can also save your position in the book to return at a later time. This is accesible on the sidebar. You can save the location to the browser cache or to your harddrive.
+You can also save your position in the book to return at a later time. This is accessible from the sidebar. You can save your location to the browser cache or to your hard drive.
 
 [[Continue-&gt;Begin3]] </tw-passagedata><tw-passagedata pid="86" name="PreEmotionalMeditation" tags="" position="175,900" size="100,100">&lt;h1&gt;Are You Ready?&lt;/h1&gt;
 Please only proceed to the Emotional Meditation if you have already read the book in sequence. This link is intended for quick access to the Emotional Meditation after you have completed the book.
@@ -1944,12 +2158,12 @@ Please only proceed to the Emotional Meditation if you have already read the boo
 
 Otherwise, please press the back arrow in the top left of the menu to return to your location in the book because reading the book in sequence will make the emotional meditation much more powerful.
 </tw-passagedata><tw-passagedata pid="87" name="Copyright" tags="" position="50,875" size="100,100">&lt;h1&gt;Educational Use of Media Clips&lt;/h1&gt;
-We utilize clips from popular TV shows and films under an educational copyright license. These clips are strictly used for educational purposes. We neither endorse nor disapprove of the content presented in these media clips.</tw-passagedata><tw-passagedata pid="88" name="SheldonAngry" tags="" position="1350,1425" size="100,100">&lt;h1&gt;What Was Going In Your Life?&lt;/h1&gt;
+We utilize clips from popular TV shows and films under an educational copyright license. These clips are strictly used for educational purposes. We neither endorse nor disapprove of the content presented in these media clips.</tw-passagedata><tw-passagedata pid="88" name="SheldonAngry" tags="" position="1350,1425" size="100,100">&lt;h1&gt;What Was Going On in Your Life?&lt;/h1&gt;
 
 So now to you, what was going on in your life when your pain began?
 You may recall you previously touched on and [[answered this question.|Ok, I get it, my emotions dissipate when I am feeling safe]]
 
-Now its time for you to answer this question in great detail.
+Now it&#39;s time for you to answer this question in great detail.
 Take an hour or however long it takes to do this exercise.
 Take out pen and writing pad and start writing (if you&#39;re more comfortable using a computer that is fine, however there is something visceral about pen and paper that can be beneficial).
 
@@ -1977,30 +2191,24 @@ If you&#39;re ok with other people reading what you&#39;ve written you have prob
 [[Continue only after you have spent the necessary time processing what happened]]
 </tw-passagedata><tw-passagedata pid="89" name="LabelSheldonVideo" tags="" position="2350,1575" size="100,100">&lt;h1&gt;Labeling Emotions&lt;/h1&gt;
 In this video clip, Sheldon usually becomes difficult to calm down when he is upset (ignore the German subtitles). Fortunately Penny discovers that by labeling his emotions he feels better. Watch this video and take note of what emotion is labeled. Notice how the character Sheldon feels after the emotion is labeled and acknowledged. 
-&lt;style&gt;
-  .responsive-video {
-    width: 100%;
-    height: auto;
-  }
-&lt;/style&gt;
 &lt;video class=&quot;responsive-video&quot; controls&gt;
   &lt;source src=&quot;S11E5LabelEmotionsSheldonFrustrated.mp4&quot; type=&quot;video/mp4&quot;&gt;
   Your browser does not support the video tag.
 &lt;/video&gt;
 
-Watch this clip again if you need to. This is a simple and powerful technique. You will be utilizing this technique in the emotional meditation to label &lt;i&gt;your own emotions&lt;/i&gt; and then acknowledge them yourself. You are going to use this technique heal yourself and I will give you specific details on how to do this.
+Watch this clip again if you need to. This is a simple and powerful technique. You will be utilizing this technique in the emotional meditation to label &lt;i&gt;your own emotions&lt;/i&gt; and then acknowledge them yourself. You are going to use this technique to heal yourself, and I will give you specific details on how to do this.
 
 [[Continue-&gt;ProgramRecap]] </tw-passagedata><tw-passagedata pid="90" name="ProgramRecap" tags="" position="2200,1575" size="100,100">&lt;h1&gt;Program Recap&lt;/h1&gt;
 Before we start it, let&#39;s recall the main points of this program:
 
 &lt;ul&gt;
   &lt;li&gt;The parts of the brain that experience emotional pain and physical pain overlap&lt;/li&gt;
-  &lt;li&gt;100% percent of pain is experienced by the brain&lt;/li&gt;
+  &lt;li&gt;100% of pain is experienced by the brain&lt;/li&gt;
   &lt;li&gt;Physical imperfections, usually attributed to the cause of pain, are common across the population&lt;/li&gt;
   &lt;li&gt;Emotions are expressed as sensations in the body (e-motion)&lt;/li&gt;
   &lt;li&gt;Chronic pain originates from a significant event that is out of your control&lt;/li&gt;
   &lt;li&gt;As a result of this event you feel overwhelmed and leave some emotions unprocessed&lt;/li&gt;
-    &lt;li&gt;The repressing of emotions becomes a habit and now regular daily experiences can start to trigger your pain&lt;/li&gt;
+    &lt;li&gt;The repression of emotions becomes a habit and now regular daily experiences can start to trigger your pain&lt;/li&gt;
   &lt;li&gt;Pain dissipates when unprocessed emotions are experienced AND you are feeling safe&lt;/li&gt;
   &lt;li&gt;Understanding the exact detailed cause of the pain is not necessary, only doing the solution is necessary&lt;/li&gt;
 &lt;/ul&gt;
@@ -2040,19 +2248,12 @@ Choose one of the following links:
 &lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="92" name="WhatItLooksLike" tags="" position="175,2025" size="100,100">&lt;h1&gt;What it looks like once you allow the emotions&lt;/h1&gt;
 
 What does it look like when you are aware of ALL your emotions? Once again, I share with you a short clip with Sheldon where he experiences anger. Notice the question that triggers him. Then notice the internal processing in his mind as he imagines how he feels. Listen to the tone of his voice as he expresses himself at the Grand Canyon. And then notice the final result of his answer back to his room-mate, once he has allowed himself to experience the rage. He has become the TinMan with a heart.
-
-&lt;style&gt;
-  .responsive-video {
-    width: 100%;
-    height: auto;
-  }
-&lt;/style&gt;
 &lt;video class=&quot;responsive-video&quot; controls&gt;
   &lt;source src=&quot;s4e11SheldonRunsToGrandCanyonInRage.mp4&quot; type=&quot;video/mp4&quot;&gt;
   Your browser does not support the video tag.
 &lt;/video&gt;
 
-This video is an excellent example of how you can handle things that trigger you. Feel the emotions first. Only then make the decisions and take any actions. The mistake most people make is block the negative emotions, take harmful actions first in an effort to make themselves feel better. This is why anger and rage are misunderstood. Most people don&#39;t allow themselves to feel anger and rage first, and then make the decision afterwards. You may have heard frequently, cool off first, calm down, then take action. Well this exactly what healing yourself is all about. Allow all emotions. Once the emotions have calmed down, then take action.
+This video is an excellent example of how you can handle things that trigger you. Feel the emotions first. Only then make decisions and take action. The mistake most people make is to block negative emotions and take harmful action first in an effort to make themselves feel better. This is why anger and rage are so often misunderstood. Most people do not allow themselves to feel anger and rage first, and then decide what to do afterward. You may have heard, &quot;Cool off first, calm down, then take action.&quot; This is exactly what healing yourself is all about. Allow all emotions. Once the emotions have calmed down, then take action.
 
 [[Now lets cover the final aspect of your healing-&gt;Let&#39;s talk about exercise]]</tw-passagedata><tw-passagedata pid="93" name="Begin1" tags="" position="1100,50" size="100,100">&lt;h1&gt;Healing Freely&lt;/h1&gt;
 Offered at no cost, this book embodies countless hours of hard work, creativity, and passion. It&#39;s free not because it lacks value, but because healing knowledge is so important that it deserves to be shared freely.
@@ -2062,7 +2263,7 @@ This free availability is a gift to encourage your exploration—not a sign of l
 Let this book be your guide to your healing.
 
 [[Continue-&gt;Begin2]]</tw-passagedata><tw-passagedata pid="94" name="Begin3" tags="" position="675,50" size="100,100">&lt;h1&gt;&lt;i&gt;DO&lt;/i&gt; to Understand&lt;/h1&gt;
-Like learning to ride a bicycle &lt;span class=&quot;big-text&quot;&gt;🚴‍&lt;/span&gt;, you cannot just read about how to ride. 
+Like learning to ride a bicycle, you cannot just read about how to ride. 
 You must get on the bicycle several times to be able to learn to ride it and often you may fall. Persistence is the key.
 
 So plan to set aside a couple of hours to &lt;i&gt;fully engage&lt;/i&gt; in the experiences described in this book and then set aside some time for a daily practice to master the techniques&lt;span class=&quot;secret-dot&quot;&gt;&lt;a data-passage=&quot;Let&#39;s talk about what to do next&quot;&gt;.&lt;/a&gt;&lt;/span&gt;
@@ -2072,7 +2273,7 @@ So plan to set aside a couple of hours to &lt;i&gt;fully engage&lt;/i&gt; in the
 
 </tw-passagedata><tw-passagedata pid="95" name="Begin4" tags="" position="525,75" size="100,100">[[Feedback]] from you is invaluable, and this book is continually refined based on your insights and updates&lt;span class=&quot;secret-dot&quot;&gt;&lt;a data-passage=&quot;Book Dedication&quot;&gt;.&lt;/a&gt;&lt;/span&gt;
 
-This book is completely anomymous and no personal data is requested or collected.
+This book is completely anonymous, and it does not request or collect personal data.
 
 I wish you an insightful and transforming read&lt;span class=&quot;secret-dot&quot;&gt;&lt;a data-passage=&quot;I have experienced all of these emotions at some point in my life&quot;&gt;.&lt;/a&gt;&lt;/span&gt;
 
@@ -2107,7 +2308,7 @@ There are many kinds of physical defects that are common across the population a
 
 
 </tw-passagedata><tw-passagedata pid="100" name="NEJMStudy" tags="" position="2275,25" size="100,100">&lt;h1&gt;NEJM Published Study&lt;/h1&gt;
-Such a study was done in the New England Journal of Medicine (NEJM) showing that &lt;i&gt;2 out of 3 people with no pain have spinal defects normally attributed to causing pain&lt;/i&gt;. 2 out of 3 people is huge. Please reread this sentence to allow the gravity of this finding to sink in. Quite often the defect discoverd in your body is very common across the general population without presenting pain.
+Such a study was done in the New England Journal of Medicine (NEJM) showing that &lt;i&gt;2 out of 3 people with no pain have spinal defects normally attributed to causing pain&lt;/i&gt;. 2 out of 3 people is huge. Please reread this sentence to allow the gravity of this finding to sink in. Quite often the defect discovered in your body is very common across the general population without presenting pain.
 
 [[I am open to the fact that my physical defect may not be causing the pain]]
 
