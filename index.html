@@ -527,6 +527,7 @@ body {
     border-right: 1px solid var(--line-strong);
     box-shadow: 12px 0 28px rgba(52, 35, 21, 0.10);
     color: var(--ink);
+    text-align: left;
 }
 
 #ui-bar::before {
@@ -544,14 +545,17 @@ body {
 }
 
 #ui-bar-body {
-    padding: 0 1.35rem 1.5rem;
+    padding: 0 1.1rem 1.35rem;
 }
 
 #story-title {
     color: var(--ink);
     font-family: 'Cinzel', Georgia, serif;
-    font-size: 1.68rem;
-    letter-spacing: 0.08em;
+    font-size: 1.36rem;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    margin: 0 0 0.25rem;
+    text-align: left;
 }
 
 #story-caption,
@@ -561,8 +565,47 @@ body {
     color: var(--ink-soft);
 }
 
+#story-caption {
+    border-top: 1px solid rgba(104, 77, 48, 0.16);
+    font-size: 0.86rem;
+    line-height: 1.45;
+    margin-top: 0.9rem;
+    padding-top: 0.9rem;
+    text-align: left;
+}
+
+#story-caption strong {
+    color: var(--ink);
+    display: block;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    margin-bottom: 0.45rem;
+    text-transform: uppercase;
+}
+
 #ui-bar hr {
     border-color: rgba(104, 77, 48, 0.18);
+}
+
+#ui-bar-history {
+    border-bottom: 1px solid rgba(104, 77, 48, 0.16);
+    display: flex;
+    gap: 0.55rem;
+    justify-content: flex-start;
+    margin: 0 0 1rem;
+    padding-bottom: 0.9rem;
+}
+
+#ui-bar-history button:not(:first-child) {
+    margin-left: 0;
+}
+
+#menu ul {
+    border: none;
+    margin: 0.95rem 0 0;
+    padding: 0;
 }
 
 #menu li {
@@ -575,15 +618,15 @@ body {
 }
 
 #menu li a {
-    background: rgba(255, 250, 242, 0.72);
+    background: rgba(255, 250, 242, 0.66);
     border: 1px solid var(--line-strong);
     border-radius: 16px;
     box-shadow: var(--shadow-soft);
     color: var(--accent-deep) !important;
     display: block;
-    letter-spacing: 0.05em;
-    padding: 0.85rem 1rem;
-    text-align: center;
+    letter-spacing: 0.04em;
+    padding: 0.78rem 0.92rem;
+    text-align: left;
     text-decoration: none;
     text-transform: none;
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -595,6 +638,57 @@ body {
     border-color: rgba(104, 77, 48, 0.28);
     box-shadow: 0 14px 28px rgba(52, 35, 21, 0.12);
     transform: translateY(-1px);
+}
+
+#menu-core {
+    border-top: 1px solid rgba(104, 77, 48, 0.16);
+    margin-top: 1rem;
+    padding-top: 1rem;
+}
+
+#menu-core li a {
+    background: rgba(255, 251, 245, 0.44);
+    border-radius: 14px;
+    box-shadow: none;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    padding: 0.72rem 0.82rem;
+    text-transform: uppercase;
+}
+
+#menu-story {
+    border-top: 1px solid rgba(104, 77, 48, 0.16);
+    margin-top: 1.05rem;
+    padding-top: 1.05rem;
+}
+
+#menu-story li:first-child::before,
+#menu-story li:nth-child(3)::before {
+    color: var(--ink);
+    display: block;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    margin: 0 0 0.42rem 0.2rem;
+    text-transform: uppercase;
+}
+
+#menu-story li:first-child::before {
+    content: "Explore";
+}
+
+#menu-story li:nth-child(3) {
+    margin-top: 1rem;
+}
+
+#menu-story li:nth-child(3)::before {
+    content: "Connect";
+}
+
+#menu-story li a {
+    background: rgba(255, 250, 242, 0.78);
+    padding: 0.84rem 0.96rem;
 }
 
 #ui-bar-tray button,
@@ -687,6 +781,14 @@ textarea {
     .cover-overlay {
         left: 0.8rem;
         right: 0.8rem;
+    }
+
+    #story-title {
+        font-size: 1.18rem;
+    }
+
+    #story-caption {
+        font-size: 0.8rem;
     }
 
     .passage p:has(> a.link-internal:only-child) > a.link-internal,
@@ -2097,11 +2199,13 @@ I feel shaken up by what I saw.
 I’m completely rattled by what happened.
 
 Please use the back button in the top left toolbar to return to your previous page.
-</tw-passagedata><tw-passagedata pid="77" name="StoryMenu" tags="" position="350,825" size="100,100">[[Testimonials]] 
-[[Emotional Meditation-&gt;PreEmotionalMeditation]]
+</tw-passagedata><tw-passagedata pid="77" name="StoryMenu" tags="" position="350,825" size="100,100">[[Meditation-&gt;PreEmotionalMeditation]]
+[[Testimonials]]
 [[Feedback]]
-[[Contact Me]]
+[[Contact-&gt;Contact Me]]
 [[Copyright]]
+</tw-passagedata><tw-passagedata pid="106" name="StoryCaption" tags="" position="525,825" size="100,100">&lt;strong&gt;Read in sequence&lt;/strong&gt;
+For the strongest experience, move through the book from beginning to end. Return here for meditation, testimonials, and feedback.
 </tw-passagedata><tw-passagedata pid="78" name="Feedback" tags="" position="575,775" size="100,100">&lt;h1&gt;Feedback&lt;/h1&gt;
 Your thoughts help refine this book and make it more useful for future readers. If you are ready, choose the option that best describes you.
 
